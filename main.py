@@ -18,7 +18,7 @@ for s in range(32):
  if f in(0,7):v-=1
  if r==0:v+=8 if f in(2,6) else 4 if f==4 else 0
  PM[s]=v;PK[s]=3*(min(f,7-f)+min(r,7-r))-6
-BUD=8000;NN=0;TT={};KL=[None]*64
+BUD=10000;NN=0;TT={};KL=[None]*64
 class A(Exception):pass
 def jp(s,k,ds,oc,th,cap,pa,out,sd):
  an=False
@@ -75,18 +75,18 @@ def sr(bm,bk,wm,wk,sd,d,a,b,pl):
   cp=[x for x in mv if x[1]]
   if not cp:return ev(bm,bk,wm,wk) if sd==0 else-ev(bm,bk,wm,wk)
   mv=cp
- mv.sort(key=lambda x:-x[1].bit_count())
+ if mv[0][1]:mv.sort(key=lambda x:-x[1].bit_count())
  k=KL[pl&63]
  if k in mv:mv.remove(k);mv.insert(0,k)
  if e and e[2] in mv:mv.remove(e[2]);mv.insert(0,e[2])
- best=-1000000;bmv=None
+ o=a;best=-1000000;bmv=None
  for pa,cap in mv:
   nb,nk,nw,nkw=ap(bm,bk,wm,wk,sd,pa,cap)
   v=-sr(nb,nk,nw,nkw,1-sd,d-1,-b,-a,pl+1)
   if v>best:best=v;bmv=(pa,cap)
   if best>a:a=best
   if a>=b:KL[pl&63]=(pa,cap);break
- TT[key]=(d,best,bmv)
+ if a<b and best>o:TT[key]=(d,best,bmv)
  return best
 def choose(pos,legal):
  bm=bk=wm=wk=0;p=pos.split()
